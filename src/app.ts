@@ -1,5 +1,7 @@
-import express from "express";
-import type { Request, Response } from "express";
+import express from 'express';
+import type { Request, Response } from 'express';
+import { errorMiddleware } from './middlewares/error.middleware.js';
+import incidentRoutes from './routes/incident.routes.js';
 
 const app = express();
 
@@ -7,11 +9,14 @@ const app = express();
 app.use(express.json());
 
 // Ruta de comprobación
-app.get("/health", (_req: Request, res: Response) => {
-  res.status(200).json({ status: "ok" });
+app.get('/health', (_req: Request, res: Response) => {
+  res.status(200).json({ status: 'ok' });
 });
 
-// Aquí montaremos las rutas de incidencias
-// Aquí irá el middleware de errores (siempre al final)
+// Rutas de incidencias
+app.use('/api/v1/incidents', incidentRoutes);
+
+// Middleware de errores: siempre al final
+app.use(errorMiddleware);
 
 export default app;
