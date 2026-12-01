@@ -1,0 +1,57 @@
+@base = http://localhost:3000
+
+### 1. Arranque → 200
+GET {{base}}/health
+
+### 2. Listado → 200
+GET {{base}}/api/v1/incidents
+
+### 3. Por ID 1 → 200
+GET {{base}}/api/v1/incidents/1
+
+### 4. ID ausente → 404
+GET {{base}}/api/v1/incidents/9999
+
+### 5. ID incorrecto → 400
+GET {{base}}/api/v1/incidents/abc
+
+### 6. Alta → 201 (el id y resolved del body se ignoran)
+POST {{base}}/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "  Teclado del puesto 7  ",
+  "priority": "high",
+  "id": 999,
+  "resolved": true
+}
+
+### 7. Duplicado con espacios y mayúsculas → 409
+POST {{base}}/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "  TECLADO DEL PUESTO 7  ",
+  "priority": "high"
+}
+
+### 8. Título vacío → 400
+POST {{base}}/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "priority": "low"
+}
+
+### 9. Prioridad inválida → 400
+POST {{base}}/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "Pantalla rota",
+  "priority": "urgent"
+}
+
+### 10. Listado final → 200 (solo 3 incidencias)
+GET {{base}}/api/v1/incidents
